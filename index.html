@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light dark">
     <script>(function () { try { var t = localStorage.getItem('expense_theme') || 'system'; var d = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.classList.toggle('dark', d) } catch (e) { } })()</script>
-    <title>Expense Log - Personal Spending &amp; Budget Tracker</title>
+    <title>Expense Log Personal Spending &amp; Budget Tracker</title>
     <meta name="description"
         content="Track every rupee: scan bills to autofill, set monthly budgets that reset on the 1st, and see smart analytics. Free, private, saved on your device.">
     <meta name="theme-color" content="#064e3b">
@@ -14,7 +14,7 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Expense Log">
     <meta property="og:url" content="https://expenselog-blond.vercel.app/">
-    <meta property="og:title" content="Expense Log — Snap it. Track it. Save it.">
+    <meta property="og:title" content="Expense Log Personal Spending &amp; Budget Tracker">
     <meta property="og:description"
         content="Track every rupee: scan bills to autofill, set monthly budgets that reset on the 1st, and see smart analytics. Free, private, saved on your device.">
     <meta property="og:image" content="https://expenselog-blond.vercel.app/og-image.jpg">
@@ -23,7 +23,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Expense Log: Snap it. Track it. Save it.">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Expense Log — Snap it. Track it. Save it.">
+    <meta name="twitter:title" content="Expense Log Personal Spending &amp; Budget Tracker">
     <meta name="twitter:description"
         content="Track every rupee: scan bills to autofill, set monthly budgets that reset on the 1st, and see smart analytics. Free, private, saved on your device.">
     <meta name="twitter:image" content="https://expenselog-blond.vercel.app/og-image.jpg">
@@ -391,9 +391,15 @@
             background-color: #111c17;
         }
 
+        .tiles {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: .5rem;
+        }
+
         @media (max-width: 479px) {
-            .tiles {
-                grid-template-columns: 1fr;
+            html body .tiles {
+                grid-template-columns: minmax(0, 1fr);
                 gap: .5rem;
             }
 
@@ -640,7 +646,7 @@
                                 placeholder="Set monthly limit"
                                 class="w-full rounded-2xl border border-white/15 bg-slate-950/60 pl-10 pr-4 py-3 text-xl font-display font-bold text-white placeholder:text-base placeholder:font-medium placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition tabular-nums">
                         </div>
-                        <div class="tiles grid grid-cols-3 gap-2">
+                        <div class="tiles">
                             <div class="tile">
                                 <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Limit</p>
                                 <p id="bt-limit"
