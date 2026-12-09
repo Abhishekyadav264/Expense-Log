@@ -4,7 +4,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Expense Log — Personal Spending &amp; Budget Tracker</title>
+    <meta name="color-scheme" content="light dark">
+    <script>(function () { try { var t = localStorage.getItem('expense_theme') || 'system'; var d = t === 'dark' || (t === 'system' && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.classList.toggle('dark', d) } catch (e) { } })()</script>
+    <title>Expense Log - Personal Spending &amp; Budget Tracker</title>
+    <meta name="description"
+        content="Track every rupee: scan bills to autofill, set monthly budgets that reset on the 1st, and see smart analytics. Free, private, saved on your device.">
+    <meta name="theme-color" content="#064e3b">
+    <link rel="canonical" href="https://expenselog-blond.vercel.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Expense Log">
+    <meta property="og:url" content="https://expenselog-blond.vercel.app/">
+    <meta property="og:title" content="Expense Log — Snap it. Track it. Save it.">
+    <meta property="og:description"
+        content="Track every rupee: scan bills to autofill, set monthly budgets that reset on the 1st, and see smart analytics. Free, private, saved on your device.">
+    <meta property="og:image" content="https://expenselog-blond.vercel.app/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Expense Log: Snap it. Track it. Save it.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Expense Log — Snap it. Track it. Save it.">
+    <meta name="twitter:description"
+        content="Track every rupee: scan bills to autofill, set monthly budgets that reset on the 1st, and see smart analytics. Free, private, saved on your device.">
+    <meta name="twitter:image" content="https://expenselog-blond.vercel.app/og-image.jpg">
     <link rel="icon" type="image/svg+xml"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23059669'/%3E%3Cstop offset='100%25' stop-color='%2314b8a6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='10' fill='url(%23g)'/%3E%3Cpath d='M26 14v-3a2 2 0 0 0-2-2H10a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3m0-8h-5a2 2 0 0 0 0 4h5v-4z' fill='none' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -170,6 +192,238 @@
         .hero-bg {
             background: radial-gradient(60% 80% at 90% 0%, rgb(52 211 153 / .30), transparent 60%), radial-gradient(rgb(255 255 255 / .05) 1px, transparent 1px) 0 0 / 18px 18px, linear-gradient(135deg, #04261c, #064e3b 55%, #047857);
         }
+
+        html.dark {
+            color-scheme: dark;
+        }
+
+        html.dark body {
+            background: #0a130f;
+            color: #e2e8f0;
+        }
+
+        html.dark header.sticky {
+            background: rgb(10 19 15 / .9);
+            box-shadow: 0 1px 0 #1c2b24;
+        }
+
+        html.dark .bg-white,
+        html.dark [class*="bg-white/9"] {
+            background-color: #111c17;
+        }
+
+        html.dark [class*="bg-white/9"] {
+            background-color: rgb(17 28 23 / .92);
+        }
+
+        html.dark .hero-bg .bg-white {
+            background-color: #fff;
+        }
+
+        html.dark .hero-bg .text-slate-900 {
+            color: #0f172a;
+        }
+
+        html.dark .bg-slate-50,
+        html.dark .bg-slate-50\/70,
+        html.dark .bg-slate-100,
+        html.dark .bg-slate-100\/90,
+        html.dark .bg-slate-100\/80 {
+            background-color: #17261f;
+        }
+
+        html.dark .hover\:bg-slate-50:hover,
+        html.dark .hover\:bg-slate-100:hover,
+        html.dark .hover\:bg-white:hover,
+        html.dark .hover\:bg-slate-50\/80:hover,
+        html.dark .hover\:bg-slate-200:hover {
+            background-color: #1d3028;
+        }
+
+        html.dark .focus\:bg-white:focus {
+            background-color: #17261f;
+        }
+
+        html.dark .text-slate-900,
+        html.dark .text-slate-800,
+        html.dark .page-view h2 {
+            color: #f1f5f9;
+        }
+
+        html.dark .text-slate-700 {
+            color: #e2e8f0;
+        }
+
+        html.dark .text-slate-600 {
+            color: #cbd5e1;
+        }
+
+        html.dark .text-slate-500 {
+            color: #9aa8b6;
+        }
+
+        html.dark .text-slate-400 {
+            color: #7f8e9d;
+        }
+
+        html.dark .hover\:text-slate-900:hover {
+            color: #fff;
+        }
+
+        html.dark .border-slate-100,
+        html.dark .border-slate-200,
+        html.dark [class*="border-slate-200/"] {
+            border-color: #25382f;
+        }
+
+        html.dark .divide-slate-100> :not([hidden])~ :not([hidden]) {
+            border-color: #1f3028;
+        }
+
+        html.dark input:not([type=file]),
+        html.dark .rounded-xl.border {
+            border-color: #2a4036;
+        }
+
+        html.dark .ring-1.ring-slate-900\/5 {
+            box-shadow: 0 0 0 1px #1f3028;
+        }
+
+        html.dark .shadow-xs,
+        html.dark .card-hover:hover {
+            box-shadow: 0 0 0 1px #1f3028, 0 10px 28px -14px rgb(0 0 0 / .6);
+        }
+
+        html.dark [class*="bg-emerald-50"],
+        html.dark [class*="bg-emerald-100"],
+        html.dark .hover\:bg-emerald-50:hover,
+        html.dark .hover\:bg-emerald-100:hover {
+            background-color: rgb(16 185 129 / .14);
+        }
+
+        html.dark .text-emerald-600,
+        html.dark .text-emerald-700,
+        html.dark .text-emerald-800 {
+            color: #6ee7b7;
+        }
+
+        html.dark [class*="border-emerald-200"],
+        html.dark [class*="border-emerald-300"] {
+            border-color: rgb(16 185 129 / .3);
+        }
+
+        html.dark [class*="bg-green-50"] {
+            background-color: rgb(34 197 94 / .12);
+        }
+
+        html.dark [class*="text-green-"] {
+            color: #86efac;
+        }
+
+        html.dark [class*="bg-rose-50"],
+        html.dark [class*="bg-rose-100"],
+        html.dark .hover\:bg-rose-50:hover {
+            background-color: rgb(244 63 94 / .14);
+        }
+
+        html.dark [class*="text-rose-"] {
+            color: #fda4af;
+        }
+
+        html.dark [class*="border-rose-200"] {
+            border-color: rgb(244 63 94 / .3);
+        }
+
+        html.dark [class*="bg-amber-50"],
+        html.dark [class*="bg-amber-100"] {
+            background-color: rgb(245 158 11 / .15);
+        }
+
+        html.dark [class*="text-amber-"] {
+            color: #fcd34d;
+        }
+
+        html.dark [class*="bg-sky-50"],
+        html.dark [class*="bg-sky-100"] {
+            background-color: rgb(14 165 233 / .15);
+        }
+
+        html.dark [class*="text-sky-"] {
+            color: #7dd3fc;
+        }
+
+        html.dark [class*="bg-purple-50"],
+        html.dark [class*="bg-purple-100"],
+        html.dark [class*="bg-violet-50"] {
+            background-color: rgb(168 85 247 / .17);
+        }
+
+        html.dark [class*="text-purple-"],
+        html.dark [class*="text-violet-"] {
+            color: #d8b4fe;
+        }
+
+        html.dark [class*="bg-indigo-50"],
+        html.dark [class*="bg-indigo-100"] {
+            background-color: rgb(99 102 241 / .17);
+        }
+
+        html.dark [class*="text-indigo-"] {
+            color: #a5b4fc;
+        }
+
+        html.dark [class*="border-amber-200"],
+        html.dark [class*="border-sky-200"],
+        html.dark [class*="border-purple-200"],
+        html.dark [class*="border-indigo-200"] {
+            border-color: rgb(148 163 184 / .25);
+        }
+
+        html.dark .bg-slate-100.text-slate-700 {
+            color: #cbd5e1;
+        }
+
+        html.dark #toast {
+            background: #1f3a2e;
+        }
+
+        html.dark #camera-modal .bg-white {
+            background-color: #111c17;
+        }
+
+        @media (max-width: 479px) {
+            .tiles {
+                grid-template-columns: 1fr;
+                gap: .5rem;
+            }
+
+            .tiles .tile {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: .75rem;
+                padding: .65rem .9rem;
+            }
+
+            .tiles .tile p {
+                margin: 0 !important;
+                white-space: nowrap;
+                overflow: visible;
+                text-overflow: clip;
+            }
+
+            .tiles .tile p:last-child {
+                font-size: 1.15rem;
+            }
+
+            .hero-amount {
+                font-size: clamp(1.9rem, 10vw, 2.6rem);
+            }
+
+            .hero-bg {
+                border-radius: 1.5rem;
+            }
+        }
     </style>
 </head>
 
@@ -215,6 +469,19 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                     <span id="save-badge-text">Auto-saved</span>
                 </span>
+                <div class="relative">
+                    <button id="theme-btn" aria-haspopup="menu" aria-expanded="false" type="button"
+                        aria-label="Change theme" title="Theme"
+                        class="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-xl text-slate-600 hover:bg-slate-100 text-xs font-semibold transition-colors cursor-pointer">
+                        <span id="theme-icon" class="w-5 h-5 inline-flex"></span><span id="theme-label"
+                            class="hidden md:inline">System</span>
+                    </button>
+                    <div id="theme-menu" role="menu" aria-label="Appearance"
+                        class="absolute right-0 top-full mt-2 w-60 bg-white rounded-xl shadow-xl ring-1 ring-slate-900/5 py-1.5 z-50 hidden">
+                        <p class="px-3 pt-1.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                            Appearance</p>
+                    </div>
+                </div>
                 <span id="active-period-badge"
                     class="text-xs font-semibold text-emerald-700 bg-emerald-50 ring-1 ring-emerald-600/15 px-2.5 py-1 rounded-full whitespace-nowrap">
                     All Time
@@ -373,7 +640,7 @@
                                 placeholder="Set monthly limit"
                                 class="w-full rounded-2xl border border-white/15 bg-slate-950/60 pl-10 pr-4 py-3 text-xl font-display font-bold text-white placeholder:text-base placeholder:font-medium placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-400 transition tabular-nums">
                         </div>
-                        <div class="grid grid-cols-3 gap-2">
+                        <div class="tiles grid grid-cols-3 gap-2">
                             <div class="tile">
                                 <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Limit</p>
                                 <p id="bt-limit"
@@ -1986,6 +2253,7 @@
 
         // 3. Main Render
         function render() {
+            applyChartTheme();
             updateMonthOptions();
             updateYearOptions();
             updatePeriodUI();
@@ -2205,7 +2473,7 @@
                                     data,
                                     backgroundColor: colors,
                                     borderWidth: 2,
-                                    borderColor: '#ffffff'
+                                    borderColor: chartSurface()
                                 }]
                             },
                             options: {
@@ -2263,7 +2531,7 @@
                                     },
                                     y: {
                                         beginAtZero: true,
-                                        grid: { color: '#f1f5f9' },
+                                        grid: { color: chartGrid() },
                                         ticks: { font: { family: 'Inter', size: 11 } }
                                     }
                                 }
@@ -2939,10 +3207,81 @@
                 options: {
                     responsive: true, maintainAspectRatio: false,
                     plugins: { tooltip: { callbacks: { label: (c) => ' ' + c.dataset.label + ': ' + formatCurrency(c.parsed.y) } }, legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, font: { family: 'Inter', size: 12 } } } },
-                    scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid: { color: '#eef0f6' }, ticks: { callback: (v) => (v >= 1000 ? v / 1000 + 'k' : v) } } }
+                    scales: { x: { grid: { display: false } }, y: { beginAtZero: true, grid: { color: chartGrid() }, ticks: { callback: (v) => (v >= 1000 ? v / 1000 + 'k' : v) } } }
                 }
             });
         }
+
+        // ===== Theme: System (default) / Light / Dark =====
+        const THEME_KEY = 'expense_theme';
+        let themePref = 'system';
+        try { themePref = localStorage.getItem(THEME_KEY) || 'system'; } catch (e) { /* default */ }
+        const darkMQ = window.matchMedia('(prefers-color-scheme: dark)');
+        const isDark = () => document.documentElement.classList.contains('dark');
+        const chartGrid = () => (isDark() ? '#243830' : '#eef0f6');
+        const chartSurface = () => (isDark() ? '#111c17' : '#ffffff');
+        function applyChartTheme() {
+            if (typeof Chart === 'undefined') return;
+            Chart.defaults.color = isDark() ? '#9aa8b6' : '#64748b';
+            Chart.defaults.borderColor = chartGrid();
+        }
+        const THEME_ICONS = {
+            system: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>',
+            light: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>',
+            dark: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>'
+        };
+        const THEME_NAMES = { system: 'System', light: 'Light', dark: 'Dark' };
+        function applyTheme(redraw) {
+            const dark = themePref === 'dark' || (themePref === 'system' && darkMQ.matches);
+            document.documentElement.classList.toggle('dark', dark);
+            $('theme-icon').innerHTML = THEME_ICONS[themePref];
+            $('theme-label').textContent = THEME_NAMES[themePref];
+            $('theme-btn').setAttribute('aria-label', `Theme: ${THEME_NAMES[themePref]}. Open menu to change.`);
+            $('theme-btn').title = `Theme: ${THEME_NAMES[themePref]} (open menu)`;
+            document.querySelectorAll('.theme-opt').forEach((o) => {
+                const on = o.dataset.theme === themePref;
+                o.setAttribute('aria-checked', String(on));
+                o.querySelector('.theme-check').classList.toggle('hidden', !on);
+                o.classList.toggle('bg-emerald-50/70', on);
+            });
+            if (redraw) {
+                [categoryChart, trendChart, monthlyChart, weekdayChart].forEach((c) => { if (c) c.destroy(); });
+                categoryChart = trendChart = monthlyChart = weekdayChart = null;
+                render();
+            }
+        }
+        const themeMenu = $('theme-menu'), themeBtn = $('theme-btn');
+        const THEME_DESC = { system: 'Match your device setting', light: 'Always use light mode', dark: 'Always use dark mode' };
+        const CHECK_SVG = '<svg class="theme-check w-4 h-4 text-emerald-600 shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>';
+        function closeThemeMenu() { themeMenu.classList.add('hidden'); themeBtn.setAttribute('aria-expanded', 'false'); }
+        function setTheme(k) {
+            themePref = k;
+            try { localStorage.setItem(THEME_KEY, k); } catch (e) { /* ignore */ }
+            applyTheme(true);
+            showToast(k === 'system' ? 'Theme: System default (follows your device)' : `Theme: ${THEME_NAMES[k]}`);
+        }
+        ['system', 'light', 'dark'].forEach((k) => {
+            const o = document.createElement('button');
+            o.type = 'button';
+            o.setAttribute('role', 'menuitemradio');
+            o.dataset.theme = k;
+            o.className = 'theme-opt w-full flex items-center gap-3 px-3 py-2 text-left text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer';
+            o.innerHTML = `<span class="text-slate-500 shrink-0">${THEME_ICONS[k]}</span><span class="flex-1 min-w-0"><span class="block text-sm font-semibold">${k === 'system' ? 'System default' : THEME_NAMES[k]}</span><span class="block text-xs text-slate-400">${THEME_DESC[k]}</span></span>${CHECK_SVG}`;
+            o.addEventListener('click', (ev) => { ev.stopPropagation(); setTheme(k); closeThemeMenu(); });
+            themeMenu.appendChild(o);
+        });
+        themeBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const open = themeMenu.classList.contains('hidden');
+            themeMenu.classList.toggle('hidden', !open);
+            themeBtn.setAttribute('aria-expanded', String(open));
+        });
+        themeMenu.addEventListener('click', (ev) => ev.stopPropagation());
+        document.addEventListener('click', closeThemeMenu);
+        document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeThemeMenu(); });
+        const onSystemTheme = () => { if (themePref === 'system') applyTheme(true); };
+        if (darkMQ.addEventListener) darkMQ.addEventListener('change', onSystemTheme); else if (darkMQ.addListener) darkMQ.addListener(onSystemTheme);
+        applyTheme(false);
 
         updateStorageStatus();
 
